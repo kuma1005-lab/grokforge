@@ -3,7 +3,7 @@
 Projeto desenvolvido durante o curso de Web Design com Vibe Coding.
 
 ## 🌐 Acesse o site no ar
-👉 https://SEU-USUARIO.github.io/grokforge-site/
+👉 https://kuma1005-lab.github.io/grokforge-site/
 
 ## ✨ O que este site tem
 - Layout responsivo adaptado para celular (375px) e computador
