@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Produto | GrokForge</title>
+  <meta name="description" content="Detalhes do produto na GrokForge — peças, periféricos e gift cards com atitude.">
+  <meta name="robots" content="index,follow">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%237c5cff'/><text y='.9em' font-size='70' x='50%' text-anchor='middle' fill='white'>⚡</text></svg>">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0a0b0f; --bg-alt: #111218; --surface: #161820; --surface-hover: #1c1f2a;
+  --border: #2a2d3a; --text: #e8eaef; --text-muted: #9a9fb0;
+  --primary: #7c5cff; --primary-hover: #9478ff; --accent: #00e5c0; --accent-2: #ff4d8d;
+  --gradient: linear-gradient(135deg, #7c5cff 0%, #00e5c0 50%, #ff4d8d 100%);
+  --radius: 16px; --font: 'Inter', system-ui, sans-serif; --font-display: 'Orbitron', sans-serif;
+}
+body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+.container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 20px; }
+
+.header { position: sticky; top: 0; z-index: 100; background: rgba(10, 11, 15, 0.9); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; }
+.logo-text span { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.back-link { font-size: 0.95rem; color: var(--text-muted); transition: color 0.2s; }
+.back-link:hover { color: var(--primary); }
+
+.product-page { padding: 40px 0 80px; }
+.product-layout { display: grid; gap: 32px; }
+.product-gallery { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; }
+.product-gallery img { width: 100%; height: auto; display: block; max-height: 420px; object-fit: cover; }
+.product-info h1 { font-family: var(--font-display); font-size: clamp(1.5rem, 4vw, 2rem); font-weight: 700; margin-bottom: 12px; line-height: 1.25; }
+.product-badge { display: inline-block; padding: 4px 12px; border-radius: 999px; font-size: 0.75rem; font-weight: 700; margin-bottom: 16px; }
+.badge-hot { background: var(--accent-2); color: #fff; }
+.badge-new { background: var(--accent); color: #0a0b0f; }
+.product-price { display: flex; align-items: baseline; gap: 12px; margin-bottom: 20px; }
+.product-price .current { font-family: var(--font-display); font-size: 1.8rem; font-weight: 700; color: var(--accent); }
+.product-price .old { font-size: 1.1rem; color: var(--text-muted); text-decoration: line-through; }
+.product-desc { color: var(--text-muted); font-size: 1.05rem; margin-bottom: 28px; line-height: 1.7; }
+.specs { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 24px; margin-bottom: 28px; }
+.specs h3 { font-size: 1rem; font-weight: 600; margin-bottom: 16px; color: var(--text); }
+.specs-list { list-style: none; }
+.specs-list li { display: flex; justify-content: space-between; padding: 10px 0; border-bottom: 1px solid var(--border); font-size: 0.95rem; }
+.specs-list li:last-child { border-bottom: none; }
+.specs-list span:first-child { color: var(--text-muted); }
+.specs-list span:last-child { font-weight: 500; }
+
+.actions { display: flex; flex-wrap: wrap; gap: 12px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 14px 28px; border-radius: 999px; font-weight: 600; font-size: 1rem; transition: all 0.25s ease; }
+.btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 20px rgba(124, 92, 255, 0.35); }
+.btn-primary:hover { background: var(--primary-hover); transform: translateY(-2px); }
+.btn-outline { border: 1.5px solid var(--border); color: var(--text); }
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); }
+
+.not-found { text-align: center; padding: 80px 20px; }
+.not-found h2 { font-family: var(--font-display); margin-bottom: 16px; }
+.not-found a { color: var(--primary); }
+
+@media (min-width: 768px) {
+  .product-layout { grid-template-columns: 1fr 1fr; align-items: start; gap: 48px; }
+  .product-gallery img { max-height: 480px; }
+}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span>⚡</span>
+        <span class="logo-text">Grok<span>Forge</span></span>
+      </a>
+      <a href="index.html" class="back-link">← Voltar para a loja</a>
+    </div>
+  </header>
+
+  <main class="product-page">
+    <div class="container" id="product-container">
+      <!-- Preenchido via JS -->
+    </div>
+  </main>
+
+  <script>
+    const products = {
+      rtx4070: {
+        name: "RTX 4070 Super 12GB",
+        badge: "hot",
+        badgeText: "-18%",
+        price: "R$ 3.799",
+        oldPrice: "R$ 4.649",
+        image: "https://images.unsplash.com/photo-1591488320449-011701bb6704?w=900&q=80",
+        desc: "A queridinha do custo-benefício em 2026. Com 12GB de GDDR6X e arquitetura Ada Lovelace, ela roda praticamente tudo em 1440p no ultra com ray tracing e DLSS 3. Ideal pra quem quer performance alta sem pagar o preço de uma 4080/5080.",
+        specs: [
+          ["Memória", "12GB GDDR6X"],
+          ["Interface", "PCIe 4.0 x16"],
+          ["CUDA Cores", "7168"],
+          ["Boost Clock", "~2475 MHz"],
+          ["Consumo", "~220W"],
+          ["Saídas", "3x DP 1.4a + 1x HDMI 2.1"]
+        ]
+      },
+      "7800x3d": {
+        name: "AMD Ryzen 7 7800X3D",
+        badge: "hot",
+        badgeText: "-22%",
+        price: "R$ 2.299",
+        oldPrice: "R$ 2.949",
+        image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=80",
+        desc: "O processador que continua reinando nos jogos graças ao cache 3D. 8 núcleos, 16 threads e uma quantidade absurda de L3 cache. Se o seu foco é gaming puro, poucos processadores entregam mais frames por real gasto.",
+        specs: [
+          ["Núcleos / Threads", "8 / 16"],
+          ["Cache L3", "96 MB (3D V-Cache)"],
+          ["Clock Base / Boost", "4.2 / 5.0 GHz"],
+          ["TDP", "120W"],
+          ["Socket", "AM5"],
+          ["Memória suportada", "DDR5"]
+        ]
+      },
+      ram32: {
+        name: "Kit 32GB DDR5 6000 CL30",
+        badge: "new",
+        badgeText: "Oferta",
+        price: "R$ 649",
+        oldPrice: "R$ 899",
+        image: "https://images.unsplash.com/photo-1562976540-1502c9125061?w=900&q=80",
+        desc: "O sweet spot atual. 32GB em dual channel, 6000 MT/s e latência baixa (CL30). Funciona perfeito com Ryzen 7000/9000 e Intel 13ª/14ª gen. Ideal pra gaming + multitarefa pesada.",
+        specs: [
+          ["Capacidade", "32GB (2x16GB)"],
+          ["Tipo", "DDR5"],
+          ["Frequência", "6000 MT/s"],
+          ["Latência", "CL30"],
+          ["Voltagem", "1.35V"],
+          ["RGB", "Versão disponível"]
+        ]
+      },
+      monitor27: {
+        name: "Monitor 27\" 180Hz IPS 1440p",
+        badge: "hot",
+        badgeText: "-15%",
+        price: "R$ 1.499",
+        oldPrice: "R$ 1.769",
+        image: "https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=900&q=80",
+        desc: "O upgrade de monitor que mais pessoas estão fazendo. 27 polegadas, resolução QHD (2560x1440), 180Hz e painel IPS com boas cores. Tempo de resposta rápido o suficiente pra competitive e ótimo pra single-player também.",
+        specs: [
+          ["Tamanho", "27 polegadas"],
+          ["Resolução", "2560 × 1440 (QHD)"],
+          ["Taxa de atualização", "180Hz"],
+          ["Painel", "IPS"],
+          ["Tempo de resposta", "1ms (GTG)"],
+          ["Conexões", "HDMI 2.0 + DisplayPort 1.4"]
+        ]
+      },
+      ssd2tb: {
+        name: "SSD 2TB NVMe Gen4",
+        badge: "hot",
+        badgeText: "-25%",
+        price: "R$ 599",
+        oldPrice: "R$ 799",
+        image: "https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=900&q=80",
+        desc: "Espaço de sobra e velocidade absurda. Leituras sequenciais acima de 7000 MB/s em boa parte dos modelos Gen4. Ideal pra instalar o sistema + dezenas de jogos AAA sem ficar remanejando espaço toda hora.",
+        specs: [
+          ["Capacidade", "2TB"],
+          ["Interface", "PCIe 4.0 x4 NVMe"],
+          ["Leitura seq.", "Até 7400 MB/s"],
+          ["Escrita seq.", "Até 6800 MB/s"],
+          ["Formato", "M.2 2280"],
+          ["Garantia", "5 anos (típica)"]
+        ]
+      },
+      mouse: {
+        name: "Logitech G Pro X Superlight 2",
+        badge: "new",
+        badgeText: "Popular",
+        price: "R$ 749",
+        oldPrice: "R$ 899",
+        image: "https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=900&q=80",
+        desc: "Um dos mouses mais amados pela cena competitiva. Extremamente leve (~60g), sensor de última geração e construção que aguenta abuso. Se você joga FPS e se importa com precisão, esse aqui entrega.",
+        specs: [
+          ["Peso", "~60g"],
+          ["Sensor", "HERO 2"],
+          ["DPI", "Até 32.000"],
+          ["Conexão", "Wireless Lightspeed + cabo"],
+          ["Autonomia", "Até 95h"],
+          ["Botões", "5 programáveis"]
+        ]
+      },
+      rx7800: {
+        name: "AMD Radeon RX 7800 XT 16GB",
+        badge: "hot",
+        badgeText: "-12%",
+        price: "R$ 2.899",
+        oldPrice: "R$ 3.299",
+        image: "https://images.unsplash.com/photo-1587202372634-32705e3bf49c?w=900&q=80",
+        desc: "16GB de VRAM e ótimo desempenho em 1440p. Excelente opção pra quem quer rasterização forte e não precisa tanto de ray tracing quanto as RTX. Também muito boa pra criação de conteúdo e AI local.",
+        specs: [
+          ["Memória", "16GB GDDR6"],
+          ["Interface", "PCIe 4.0"],
+          ["Stream Processors", "3840"],
+          ["Game Clock", "~2124 MHz"],
+          ["Consumo", "~263W"],
+          ["Saídas", "1x HDMI + 3x DisplayPort"]
+        ]
+      },
+      i5: {
+        name: "Intel Core i5-14600KF",
+        badge: "hot",
+        badgeText: "-19%",
+        price: "R$ 1.399",
+        oldPrice: "R$ 1.729",
+        image: "https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=80",
+        desc: "Continua sendo uma das melhores opções de custo-benefício da Intel. 14 núcleos (6P+8E), ótimo em jogos e produção. Versão KF (sem vídeo integrado) — combine com uma placa de vídeo dedicada e seja feliz.",
+        specs: [
+          ["Núcleos / Threads", "14 (6P+8E) / 20"],
+          ["Clock Boost", "Até 5.3 GHz"],
+          ["Cache", "24 MB Intel Smart Cache"],
+          ["TDP", "125W (PL1)"],
+          ["Socket", "LGA 1700"],
+          ["Memória", "DDR4 / DDR5"]
+        ]
+      }
+    };
+
+    function getQueryParam(name) {
+      const url = new URL(window.location.href);
+      return url.searchParams.get(name);
+    }
+
+    function renderProduct() {
+      const id = getQueryParam('id');
+      const container = document.getElementById('product-container');
+      const p = products[id];
+
+      if (!p) {
+        container.innerHTML = `
+          <div class="not-found">
+            <h2>Produto não encontrado</h2>
+            <p style="color:var(--text-muted);margin-bottom:24px;">Esse item não existe ou o link está errado.</p>
+            <a href="index.html" class="btn btn-primary">Voltar pra loja</a>
+          </div>`;
+        document.title = "Produto não encontrado | GrokForge";
+        return;
+      }
+
+      document.title = p.name + " | GrokForge";
+
+      const specsHtml = p.specs.map(([k, v]) => `<li><span>${k}</span><span>${v}</span></li>`).join('');
+
+      container.innerHTML = `
+        <div class="product-layout">
+          <div class="product-gallery">
+            <img src="${p.image}" alt="${p.name}" onerror="this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?w=900&q=80'">
+          </div>
+          <div class="product-info">
+            <span class="product-badge ${p.badge === 'hot' ? 'badge-hot' : 'badge-new'}">${p.badgeText}</span>
+            <h1>${p.name}</h1>
+            <div class="product-price">
+              <span class="current">${p.price}</span>
+              <span class="old">${p.oldPrice}</span>
+            </div>
+            <p class="product-desc">${p.desc}</p>
+            <div class="specs">
+              <h3>Especificações</h3>
+              <ul class="specs-list">${specsHtml}</ul>
+            </div>
+            <div class="actions">
+              <button class="btn btn-primary" id="addCart">Adicionar ao carrinho</button>
+              <a href="index.html" class="btn btn-outline">Continuar comprando</a>
+            </div>
+          </div>
+        </div>`;
+
+      document.getElementById('addCart').addEventListener('click', function() {
+        const original = this.textContent;
+        this.textContent = '✓ Adicionado!';
+        this.style.background = 'var(--accent)';
+        this.style.color = '#0a0b0f';
+        setTimeout(() => {
+          this.textContent = original;
+          this.style.background = '';
+          this.style.color = '';
+        }, 1800);
+      });
+    }
+
+    renderProduct();
+  </script>
+</body>
+</html>

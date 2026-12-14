@@ -1,0 +1,407 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GrokForge | Peças, Periféricos & Gaming</title>
+  <meta name="description" content="A loja mais irreverente de peças de computador, periféricos e gift cards. Hardware de verdade, sem enrolação.">
+  <meta name="robots" content="index,follow">
+
+  <!-- Open Graph / WhatsApp / Facebook -->
+  <meta property="og:url" content="https://SEU-USUARIO.github.io/grokforge-site/">
+  <meta property="og:title" content="GrokForge | Peças, Periféricos & Gaming">
+  <meta property="og:description" content="Peças, periféricos e gift cards com atitude. Monta o PC que domina o universo.">
+  <meta property="og:image" content="https://SEU-USUARIO.github.io/grokforge-site/capa.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Capa de apresentação do site GrokForge">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+
+  <!-- Twitter Cards -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="GrokForge | Peças, Periféricos & Gaming">
+  <meta name="twitter:description" content="Peças, periféricos e gift cards com atitude. Monta o PC que domina o universo.">
+  <meta name="twitter:image" content="https://SEU-USUARIO.github.io/grokforge-site/capa.jpg">
+
+  <!-- Favicon simples em SVG (tema roxo/gaming) -->
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><rect width='100' height='100' rx='20' fill='%237c5cff'/><text y='.9em' font-size='70' x='50%' text-anchor='middle' fill='white'>⚡</text></svg>">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@500;700;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --bg: #0a0b0f; --bg-alt: #111218; --surface: #161820; --surface-hover: #1c1f2a;
+  --border: #2a2d3a; --text: #e8eaef; --text-muted: #9a9fb0;
+  --primary: #7c5cff; --primary-hover: #9478ff; --accent: #00e5c0; --accent-2: #ff4d8d;
+  --gradient: linear-gradient(135deg, #7c5cff 0%, #00e5c0 50%, #ff4d8d 100%);
+  --radius: 16px; --radius-sm: 10px; --shadow: 0 10px 40px rgba(0,0,0,0.4);
+  --font: 'Inter', system-ui, sans-serif; --font-display: 'Orbitron', sans-serif;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--font); background: var(--bg); color: var(--text); line-height: 1.6; overflow-x: hidden; -webkit-font-smoothing: antialiased; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; cursor: pointer; border: none; background: none; }
+.container { width: 100%; max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; padding: 12px 24px; border-radius: 999px; font-weight: 600; font-size: 0.95rem; transition: all 0.25s ease; }
+.btn-primary { background: var(--primary); color: #fff; box-shadow: 0 4px 20px rgba(124, 92, 255, 0.35); }
+.btn-primary:hover { background: var(--primary-hover); transform: translateY(-2px); }
+.btn-outline { border: 1.5px solid var(--border); color: var(--text); background: transparent; }
+.btn-outline:hover { border-color: var(--primary); color: var(--primary); background: rgba(124, 92, 255, 0.08); }
+.btn-sm { padding: 8px 18px; font-size: 0.875rem; }
+.btn-lg { padding: 16px 32px; font-size: 1.05rem; }
+.btn-card { width: 100%; padding: 12px; background: var(--surface-hover); color: var(--text); border-radius: var(--radius-sm); font-weight: 600; border: 1px solid var(--border); transition: all 0.2s; }
+.btn-card:hover { background: var(--primary); border-color: var(--primary); color: #fff; }
+
+.header { position: sticky; top: 0; z-index: 100; background: rgba(10, 11, 15, 0.85); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); }
+.header-inner { display: flex; align-items: center; justify-content: space-between; height: 64px; }
+.logo { display: flex; align-items: center; gap: 10px; font-family: var(--font-display); font-weight: 700; font-size: 1.25rem; }
+.logo-text span { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.nav-toggle { display: flex; flex-direction: column; gap: 5px; width: 28px; padding: 4px 0; }
+.nav-toggle span { display: block; height: 2px; background: var(--text); border-radius: 2px; transition: all 0.3s; }
+.nav-toggle.active span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+.nav-toggle.active span:nth-child(2) { opacity: 0; }
+.nav-toggle.active span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+.nav { position: fixed; top: 64px; left: 0; right: 0; background: var(--bg-alt); border-bottom: 1px solid var(--border); padding: 24px 20px; display: flex; flex-direction: column; gap: 16px; transform: translateY(-120%); opacity: 0; transition: all 0.3s ease; pointer-events: none; }
+.nav.open { transform: translateY(0); opacity: 1; pointer-events: auto; }
+.nav a { font-weight: 500; font-size: 1.05rem; padding: 8px 0; transition: color 0.2s; }
+.nav a:hover { color: var(--primary); }
+
+.hero { position: relative; padding: 60px 0 80px; overflow: hidden; }
+.hero-content { position: relative; z-index: 2; text-align: center; }
+.hero-badge { display: inline-block; padding: 6px 14px; background: rgba(124, 92, 255, 0.15); border: 1px solid rgba(124, 92, 255, 0.3); border-radius: 999px; font-size: 0.8rem; font-weight: 500; color: var(--primary-hover); margin-bottom: 24px; }
+.hero h1 { font-family: var(--font-display); font-size: clamp(2.1rem, 8vw, 3.8rem); font-weight: 900; line-height: 1.15; letter-spacing: -0.03em; margin-bottom: 20px; }
+.gradient-text { background: var(--gradient); -webkit-background-clip: text; background-clip: text; color: transparent; }
+.hero-sub { max-width: 540px; margin: 0 auto 32px; color: var(--text-muted); font-size: 1.05rem; }
+.hero-ctas { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-bottom: 48px; }
+.hero-stats { display: flex; justify-content: center; gap: 32px; flex-wrap: wrap; }
+.stat { text-align: center; }
+.stat strong { display: block; font-family: var(--font-display); font-size: 1.5rem; font-weight: 700; color: var(--accent); }
+.stat span { font-size: 0.85rem; color: var(--text-muted); }
+.hero-glow { position: absolute; top: -20%; left: 50%; transform: translateX(-50%); width: 600px; height: 600px; background: radial-gradient(circle, rgba(124, 92, 255, 0.18) 0%, transparent 70%); pointer-events: none; z-index: 1; }
+
+.section { padding: 72px 0; }
+.section-alt { background: var(--bg-alt); }
+.section-header { text-align: center; margin-bottom: 40px; }
+.section-header h2 { font-family: var(--font-display); font-size: clamp(1.6rem, 5vw, 2.2rem); font-weight: 700; margin-bottom: 12px; }
+.section-header p { color: var(--text-muted); max-width: 480px; margin: 0 auto; }
+
+.categories-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.category-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 24px; transition: all 0.25s ease; position: relative; }
+.category-card:hover { border-color: var(--primary); background: var(--surface-hover); transform: translateY(-4px); box-shadow: var(--shadow); }
+.cat-icon { font-size: 2rem; margin-bottom: 12px; }
+.category-card h3 { font-size: 1.15rem; font-weight: 600; margin-bottom: 6px; }
+.category-card p { font-size: 0.9rem; color: var(--text-muted); }
+.category-card.featured { border-color: rgba(0, 229, 192, 0.4); background: linear-gradient(135deg, rgba(0, 229, 192, 0.08), rgba(124, 92, 255, 0.08)); }
+.category-card .badge { position: absolute; top: 16px; right: 16px; background: var(--accent); color: #0a0b0f; font-size: 0.7rem; font-weight: 700; padding: 4px 10px; border-radius: 999px; text-transform: uppercase; }
+
+.products-grid { display: grid; grid-template-columns: 1fr; gap: 20px; }
+.product-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden; transition: all 0.25s ease; display: flex; flex-direction: column; cursor: pointer; }
+.product-card:hover { border-color: rgba(124, 92, 255, 0.5); transform: translateY(-6px); box-shadow: var(--shadow); }
+.product-img { position: relative; height: 200px; background: #0d0e14; overflow: hidden; }
+.product-img img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s ease; }
+.product-card:hover .product-img img { transform: scale(1.06); }
+.tag { position: absolute; top: 12px; left: 12px; padding: 4px 10px; border-radius: 999px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; z-index: 2; }
+.tag.hot { background: var(--accent-2); color: #fff; }
+.tag.new { background: var(--accent); color: #0a0b0f; }
+.product-body { padding: 20px; display: flex; flex-direction: column; flex: 1; }
+.product-body h3 { font-size: 1.1rem; font-weight: 600; margin-bottom: 8px; }
+.product-desc { font-size: 0.875rem; color: var(--text-muted); margin-bottom: 16px; flex: 1; }
+.product-meta { display: flex; align-items: baseline; gap: 10px; margin-bottom: 16px; }
+.price { font-family: var(--font-display); font-size: 1.25rem; font-weight: 700; color: var(--accent); }
+.old-price { font-size: 0.9rem; color: var(--text-muted); text-decoration: line-through; }
+
+.gift-grid { display: grid; grid-template-columns: 1fr; gap: 16px; }
+.gift-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 28px 24px; text-align: center; transition: all 0.25s; }
+.gift-card:hover { transform: translateY(-4px); box-shadow: var(--shadow); }
+.gift-card.steam { border-color: rgba(26, 159, 255, 0.4); }
+.gift-card.xbox { border-color: rgba(16, 124, 16, 0.5); }
+.gift-card.psn { border-color: rgba(0, 55, 145, 0.5); }
+.gift-card.nintendo { border-color: rgba(230, 0, 18, 0.5); }
+.gift-logo { font-family: var(--font-display); font-size: 1.4rem; font-weight: 700; margin-bottom: 8px; }
+.gift-card p { color: var(--text-muted); font-size: 0.9rem; margin-bottom: 20px; }
+.gift-values { display: flex; gap: 10px; justify-content: center; flex-wrap: wrap; }
+.gift-values button { padding: 10px 18px; background: var(--bg); border: 1px solid var(--border); border-radius: 999px; color: var(--text); font-weight: 600; font-size: 0.9rem; transition: all 0.2s; }
+.gift-values button:hover { background: var(--primary); border-color: var(--primary); }
+
+.about-grid { display: grid; gap: 40px; }
+.about-text h2 { font-family: var(--font-display); font-size: 1.8rem; margin-bottom: 20px; }
+.about-text p { color: var(--text-muted); margin-bottom: 16px; font-size: 1.05rem; }
+.about-tags { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.about-tags span { padding: 6px 14px; background: rgba(124, 92, 255, 0.15); border: 1px solid rgba(124, 92, 255, 0.3); border-radius: 999px; font-size: 0.85rem; font-weight: 500; color: var(--primary-hover); }
+.about-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 32px 28px; display: flex; flex-direction: column; justify-content: center; }
+.quote { font-size: 1.25rem; font-weight: 500; line-height: 1.5; margin-bottom: 16px; position: relative; }
+.quote::before { content: "“"; font-size: 4rem; color: var(--primary); opacity: 0.3; position: absolute; top: -20px; left: -10px; font-family: serif; }
+.quote-author { color: var(--text-muted); font-size: 0.9rem; }
+
+.cta-section { padding: 80px 0; text-align: center; background: linear-gradient(180deg, var(--bg-alt) 0%, var(--bg) 100%); }
+.cta-section h2 { font-family: var(--font-display); font-size: clamp(1.8rem, 5vw, 2.4rem); margin-bottom: 16px; }
+.cta-section p { color: var(--text-muted); max-width: 480px; margin: 0 auto 32px; }
+
+.footer { background: var(--bg-alt); border-top: 1px solid var(--border); padding-top: 60px; }
+.footer-grid { display: grid; grid-template-columns: 1fr; gap: 36px; margin-bottom: 48px; }
+.footer-brand p { color: var(--text-muted); font-size: 0.95rem; margin-top: 16px; max-width: 280px; }
+.footer-links h4 { font-size: 0.9rem; font-weight: 600; margin-bottom: 16px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+.footer-links a { display: block; color: var(--text); font-size: 0.95rem; margin-bottom: 10px; transition: color 0.2s; }
+.footer-links a:hover { color: var(--primary); }
+.footer-bottom { border-top: 1px solid var(--border); padding: 24px 0; }
+.footer-bottom p { font-size: 0.85rem; color: var(--text-muted); text-align: center; }
+
+@media (min-width: 640px) {
+  .categories-grid { grid-template-columns: repeat(2, 1fr); }
+  .products-grid { grid-template-columns: repeat(2, 1fr); }
+  .gift-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1.5fr 1fr 1fr 1fr; }
+}
+@media (min-width: 900px) {
+  .nav-toggle { display: none; }
+  .nav { position: static; flex-direction: row; align-items: center; gap: 28px; padding: 0; background: transparent; border: none; transform: none; opacity: 1; pointer-events: auto; }
+  .nav a { font-size: 0.95rem; padding: 0; }
+  .hero { padding: 100px 0 120px; }
+  .categories-grid { grid-template-columns: repeat(3, 1fr); }
+  .products-grid { grid-template-columns: repeat(3, 1fr); }
+  .gift-grid { grid-template-columns: repeat(4, 1fr); }
+  .about-grid { grid-template-columns: 1.4fr 1fr; align-items: center; }
+}
+@media (min-width: 1100px) { .container { padding: 0 24px; } }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="container header-inner">
+      <a href="index.html" class="logo">
+        <span class="logo-icon">⚡</span>
+        <span class="logo-text">Grok<span>Forge</span></span>
+      </a>
+      <button class="nav-toggle" aria-label="Abrir menu" id="navToggle"><span></span><span></span><span></span></button>
+      <nav class="nav" id="nav">
+        <a href="#categorias">Categorias</a>
+        <a href="#destaques">Destaques</a>
+        <a href="#giftcards">Gift Cards</a>
+        <a href="#sobre">Sobre</a>
+        <a href="#contato" class="btn btn-sm">Fale com o Grok</a>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-content">
+      <div class="hero-badge">⚡ Mobile-first • Zero enrolação • Máxima performance</div>
+      <h1>Monta o PC que<br><span class="gradient-text">domina o universo</span></h1>
+      <p class="hero-sub">Peças novas, periféricos afiados e gift cards pra você gastar o dinheiro do jeito certo. Sem enrolação, sem marketing chato — só hardware que entrega.</p>
+      <div class="hero-ctas">
+        <a href="#destaques" class="btn btn-primary">Ver destaques</a>
+        <a href="#categorias" class="btn btn-outline">Explorar categorias</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><strong>2.4k+</strong><span>Rigs montados</span></div>
+        <div class="stat"><strong>48h</strong><span>Envio médio</span></div>
+        <div class="stat"><strong>4.9★</strong><span>Avaliação</span></div>
+      </div>
+    </div>
+    <div class="hero-glow"></div>
+  </section>
+
+  <section class="section" id="categorias">
+    <div class="container">
+      <div class="section-header">
+        <h2>Categorias que importam</h2>
+        <p>Tudo que você precisa pra montar, upar ou só ficar feliz na frente do monitor.</p>
+      </div>
+      <div class="categories-grid">
+        <a href="#destaques" class="category-card"><div class="cat-icon">🧠</div><h3>Processadores</h3><p>Ryzen, Intel e o que vier depois</p></a>
+        <a href="#destaques" class="category-card"><div class="cat-icon">🎮</div><h3>Placas de Vídeo</h3><p>RTX, RX e frames altos</p></a>
+        <a href="#destaques" class="category-card"><div class="cat-icon">💾</div><h3>Memória & SSD</h3><p>DDR5 e NVMe pra voar</p></a>
+        <a href="#destaques" class="category-card"><div class="cat-icon">🖥️</div><h3>Monitores</h3><p>144Hz, 4K, ultrawide</p></a>
+        <a href="#destaques" class="category-card"><div class="cat-icon">⌨️</div><h3>Periféricos</h3><p>Teclado, mouse, headset</p></a>
+        <a href="#giftcards" class="category-card featured"><div class="cat-icon">🎁</div><h3>Gift Cards</h3><p>Steam, Xbox, PSN e mais</p><span class="badge">Gaming</span></a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="destaques">
+    <div class="container">
+      <div class="section-header">
+        <h2>Destaques da semana</h2>
+        <p>Escolhidos com carinho (e um pouco de ironia) pelo Grok. Clique pra ver detalhes.</p>
+      </div>
+      <div class="products-grid">
+        <a href="produto.html?id=rtx4070" class="product-card">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1591488320449-011701bb6704?w=600&q=80" alt="RTX 4070 Super" loading="lazy">
+            <span class="tag hot">-18%</span>
+          </div>
+          <div class="product-body">
+            <h3>RTX 4070 Super 12GB</h3>
+            <p class="product-desc">A queridinha do custo-benefício. Roda tudo em 1440p no ultra sem vender um rim.</p>
+            <div class="product-meta"><span class="price">R$ 3.799</span><span class="old-price">R$ 4.649</span></div>
+            <span class="btn btn-card">Ver detalhes</span>
+          </div>
+        </a>
+
+        <a href="produto.html?id=7800x3d" class="product-card">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1555617981-8914711f6f4b?w=600&q=80" alt="Ryzen 7 7800X3D" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80'">
+            <span class="tag hot">-22%</span>
+          </div>
+          <div class="product-body">
+            <h3>Ryzen 7 7800X3D</h3>
+            <p class="product-desc">O rei dos jogos. Cache 3D que faz os frames chorarem de alegria.</p>
+            <div class="product-meta"><span class="price">R$ 2.299</span><span class="old-price">R$ 2.949</span></div>
+            <span class="btn btn-card">Ver detalhes</span>
+          </div>
+        </a>
+
+        <a href="produto.html?id=ram32" class="product-card">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1562976540-1502c9125061?w=600&q=80" alt="RAM 32GB DDR5" loading="lazy" onerror="this.src='https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80'">
+            <span class="tag new">Oferta</span>
+          </div>
+          <div class="product-body">
+            <h3>Kit 32GB DDR5 6000 CL30</h3>
+            <p class="product-desc">O sweet spot que todo mundo quer. Rápida e com preço que faz sentido.</p>
+            <div class="product-meta"><span class="price">R$ 649</span><span class="old-price">R$ 899</span></div>
+            <span class="btn btn-card">Ver detalhes</span>
+          </div>
+        </a>
+
+        <a href="produto.html?id=monitor27" class="product-card">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?w=600&q=80" alt="Monitor 27 polegadas" loading="lazy">
+            <span class="tag hot">-15%</span>
+          </div>
+          <div class="product-body">
+            <h3>Monitor 27" 180Hz IPS</h3>
+            <p class="product-desc">1440p, 180Hz e cores boas. O upgrade que mais pessoas estão fazendo.</p>
+            <div class="product-meta"><span class="price">R$ 1.499</span><span class="old-price">R$ 1.769</span></div>
+            <span class="btn btn-card">Ver detalhes</span>
+          </div>
+        </a>
+
+        <a href="produto.html?id=ssd2tb" class="product-card">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1597872200969-2b65d56bd16b?w=600&q=80" alt="SSD 2TB NVMe" loading="lazy">
+            <span class="tag hot">-25%</span>
+          </div>
+          <div class="product-body">
+            <h3>SSD 2TB NVMe Gen4</h3>
+            <p class="product-desc">Espaço de sobra + velocidade absurda. O item que mais some do estoque.</p>
+            <div class="product-meta"><span class="price">R$ 599</span><span class="old-price">R$ 799</span></div>
+            <span class="btn btn-card">Ver detalhes</span>
+          </div>
+        </a>
+
+        <a href="produto.html?id=mouse" class="product-card">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1527864550417-7fd91fc51a46?w=600&q=80" alt="Mouse gamer" loading="lazy">
+            <span class="tag new">Popular</span>
+          </div>
+          <div class="product-body">
+            <h3>Mouse G Pro X Superlight 2</h3>
+            <p class="product-desc">Leve pra caramba e preciso. O mouse que a galera de FPS não larga.</p>
+            <div class="product-meta"><span class="price">R$ 749</span><span class="old-price">R$ 899</span></div>
+            <span class="btn btn-card">Ver detalhes</span>
+          </div>
+        </a>
+
+        <a href="produto.html?id=rx7800" class="product-card">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1587202372634-32705e3bf49c?w=600&q=80" alt="RX 7800 XT" loading="lazy">
+            <span class="tag hot">-12%</span>
+          </div>
+          <div class="product-body">
+            <h3>RX 7800 XT 16GB</h3>
+            <p class="product-desc">16GB de VRAM e preço mais amigável. Excelente pra 1440p.</p>
+            <div class="product-meta"><span class="price">R$ 2.899</span><span class="old-price">R$ 3.299</span></div>
+            <span class="btn btn-card">Ver detalhes</span>
+          </div>
+        </a>
+
+        <a href="produto.html?id=i5" class="product-card">
+          <div class="product-img">
+            <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600&q=80" alt="Intel Core i5" loading="lazy">
+            <span class="tag hot">-19%</span>
+          </div>
+          <div class="product-body">
+            <h3>Intel Core i5-14600KF</h3>
+            <p class="product-desc">Performance absurda pro preço. Uma das CPUs mais procuradas.</p>
+            <div class="product-meta"><span class="price">R$ 1.399</span><span class="old-price">R$ 1.729</span></div>
+            <span class="btn btn-card">Ver detalhes</span>
+          </div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="giftcards">
+    <div class="container">
+      <div class="section-header">
+        <h2>Gift Cards & Gaming</h2>
+        <p>Porque às vezes o melhor upgrade é um jogo novo (ou 50 horas de skin).</p>
+      </div>
+      <div class="gift-grid">
+        <div class="gift-card steam"><div class="gift-logo">Steam</div><p>Carteira Steam</p><div class="gift-values"><button>R$ 50</button><button>R$ 100</button><button>R$ 200</button></div></div>
+        <div class="gift-card xbox"><div class="gift-logo">Xbox</div><p>Microsoft Store / Game Pass</p><div class="gift-values"><button>R$ 50</button><button>R$ 100</button><button>R$ 200</button></div></div>
+        <div class="gift-card psn"><div class="gift-logo">PlayStation</div><p>PSN Store</p><div class="gift-values"><button>R$ 50</button><button>R$ 100</button><button>R$ 200</button></div></div>
+        <div class="gift-card nintendo"><div class="gift-logo">Nintendo</div><p>eShop</p><div class="gift-values"><button>R$ 50</button><button>R$ 100</button><button>R$ 200</button></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section-alt" id="sobre">
+    <div class="container about-grid">
+      <div class="about-text">
+        <h2>Quem é o GrokForge?</h2>
+        <p>Eu sou o Grok. Construído pela xAI pra buscar a verdade no universo… e também pra te ajudar a não comprar peça errada.</p>
+        <p>Aqui não tem enrolação de marketing. Tem recomendação direta, humor seco e o melhor hardware que o dinheiro (e o bom senso) permitem.</p>
+        <p>Mobile-first porque a maioria de vocês tá no celular agora. Cores fortes porque a vida já é cinza demais.</p>
+        <div class="about-tags"><span>Honestidade</span><span>Performance</span><span>Zero BS</span><span>Gaming</span></div>
+      </div>
+      <div class="about-card">
+        <div class="quote">“Se o hardware não te deixa feliz, não vale o preço. Simples assim.”</div>
+        <div class="quote-author">— Grok, provavelmente</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="cta-section">
+    <div class="container">
+      <h2>Pronto pra upar?</h2>
+      <p>Escolhe as peças, adiciona no carrinho e deixa o resto com a gente. Ou só fica olhando mesmo, a gente não julga.</p>
+      <a href="#destaques" class="btn btn-primary btn-lg">Ver todos os produtos</a>
+    </div>
+  </section>
+
+  <footer class="footer" id="contato">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="index.html" class="logo"><span class="logo-icon">⚡</span><span class="logo-text">Grok<span>Forge</span></span></a>
+        <p>Peças, periféricos e gift cards com a personalidade que faltava no mercado.</p>
+      </div>
+      <div class="footer-links"><h4>Navegação</h4><a href="#categorias">Categorias</a><a href="#destaques">Destaques</a><a href="#giftcards">Gift Cards</a><a href="#sobre">Sobre</a></div>
+      <div class="footer-links"><h4>Suporte</h4><a href="#">FAQ</a><a href="#">Trocas</a><a href="#">Garantia</a><a href="#">Contato</a></div>
+      <div class="footer-links"><h4>Legal</h4><a href="#">Termos</a><a href="#">Privacidade</a><a href="#">Cookies</a></div>
+    </div>
+    <div class="footer-bottom"><div class="container"><p>© 2026 GrokForge. Feito com café, ironia e um pouco de código.</p></div></div>
+  </footer>
+
+  <script>
+    const navToggle = document.getElementById('navToggle');
+    const nav = document.getElementById('nav');
+    if (navToggle && nav) {
+      navToggle.addEventListener('click', () => { navToggle.classList.toggle('active'); nav.classList.toggle('open'); });
+      nav.querySelectorAll('a').forEach(link => link.addEventListener('click', () => { navToggle.classList.remove('active'); nav.classList.remove('open'); }));
+    }
+    document.querySelectorAll('.gift-values button').forEach(btn => {
+      btn.addEventListener('click', function() {
+        const o = this.textContent; this.textContent = '✓'; this.style.background = 'var(--accent)'; this.style.color = '#0a0b0f';
+        setTimeout(() => { this.textContent = o; this.style.background = ''; this.style.color = ''; }, 1200);
+      });
+    });
+  </script>
+</body>
+</html>
